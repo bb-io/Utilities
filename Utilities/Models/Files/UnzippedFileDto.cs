@@ -14,6 +14,9 @@ public record UnzippedFileDto(FileReference File, string FullPath, string FileNa
     [Display("File name")]
     public string FileName { get; set; } = FileName;
 
+    [Display("File name without extension")]
+    public string FileNameWithoutExtension { get; set; } = Path.GetFileNameWithoutExtension(FileName);
+
     [Display("Folder path")]
     public string FolderPath { get; set; } = FolderPath;
 }
