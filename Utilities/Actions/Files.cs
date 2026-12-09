@@ -634,7 +634,7 @@ public class Files(InvocationContext invocationContext, IFileManagementClient fi
             throw new PluginMisconfigurationException("The input file must be a zip.");
 
         var file = await fileManagementClient.DownloadAsync(request.File);
-        var files = new List<FileDto>();
+        var files = new List<UnzippedFileDto>();
 
         using (var seekableStream = new MemoryStream())
         {
@@ -656,18 +656,19 @@ public class Files(InvocationContext invocationContext, IFileManagementClient fi
                     // The core engine will fail without this: it will try to locate a file in the storage blob using this path
                     // Path.GetFileName(entry.Name) will cause collisions because a file with the same name
                     // can be located in different folders of the same archive
-                    string fileName = entry.Name.Replace('/', '_');
+                    string uploadFileName = entry.Name.Replace('/', '_');
 
-                    var uploadedFile = await fileManagementClient.UploadAsync(buffer, MimeTypes.GetMimeType(fileName), fileName);
-                    files.Add(new FileDto { File = uploadedFile });
+                    string fullPath = entry.Name;
+                    string fileName = Path.GetFileName(fullPath);
+                    string folderPath = Path.GetDirectoryName(fullPath) ?? string.Empty;
+                    
+                    var uploadedFile = await fileManagementClient.UploadAsync(buffer, MimeTypes.GetMimeType(uploadFileName), uploadFileName);
+                    files.Add(new UnzippedFileDto(uploadedFile, fullPath, fileName, folderPath));
                 }
             }
         }
 
-        return new MultipleFilesResponse
-        {
-            Files = files
-        };
+        return new(files);
     }
 
     [Action("Zip files", Description = "Take multiple files and compress them into a single .zip archive")]
