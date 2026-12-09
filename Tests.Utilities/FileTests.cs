@@ -28,13 +28,17 @@ namespace Tests.Utilities
         [TestMethod]
         public async Task UnzipFiles_ZipFileInput_Success()
         {
-            var file = new FileReference { Name = "test.zip" };
+            // Arrange
+            var file = new FileReference { Name = "Archive.zip" };
 
+            // Act
             var response = await _fileActions.UnzipFiles(new FileDto
             {
                 File = file
             });
 
+            // Assert
+            PrintJsonResult(response.Files);
             Assert.IsNotNull(response.Files);
         }
 
