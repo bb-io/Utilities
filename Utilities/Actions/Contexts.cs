@@ -2,6 +2,7 @@
 using Blackbird.Applications.Sdk.Common.Invocation;
 using Blackbird.Applications.Sdk.Common;
 using Apps.Utilities.Models.Contexts;
+using Apps.Utilities.Utils;
 
 namespace Apps.Utilities.Actions
 {
@@ -18,7 +19,7 @@ namespace Apps.Utilities.Actions
             return new()
             {
                 FlightId = InvocationContext.Flight?.Id,
-                FlightUrl = InvocationContext.Flight?.Url,
+                FlightUrl = FlyUrlRewriter.RewriteUrl(InvocationContext.Flight?.Url),
                 BirdId = InvocationContext.Bird?.Id.ToString(),
                 BirdName = InvocationContext.Bird?.Name,
                 NestId = InvocationContext.Workspace?.Id.ToString(),
