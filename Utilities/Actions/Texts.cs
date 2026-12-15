@@ -10,6 +10,7 @@ using BleuNet;
 using HtmlAgilityPack;
 using System.Text;
 using System.Text.RegularExpressions;
+using Apps.Utilities.Extensions;
 
 namespace Apps.Utilities.Actions;
 
@@ -328,23 +329,12 @@ public class Texts(InvocationContext context, IFileManagementClient fileManageme
     public string TrimText([ActionParameter] TextDto text, [ActionParameter] TrimTextInput input)
     {
         var result = text.Text;
-            if (input.CharactersFromBeginning is not null)
-            {
-                if ( input.CharactersFromBeginning > result.Length)
-                {
-                    input.CharactersFromBeginning = result.Length;
-                }
-                 result = result.Remove(0, input.CharactersFromBeginning.Value);
-            }
+        
+        if (input.CharactersFromBeginning is { } fromStart)
+            result = fromStart < 0 ? result.RemoveFromEnd(-fromStart) : result.RemoveFromBeginning(fromStart);
 
-            if (input.CharactersFromEnd is not null)
-            {
-                if (input.CharactersFromEnd > result.Length)
-                {
-                    input.CharactersFromEnd = result.Length;
-                }
-                result = result.Remove(result.Length - input.CharactersFromEnd.Value);
-            }
+        if (input.CharactersFromEnd is { } fromEnd)
+            result = fromEnd < 0 ? result.RemoveFromBeginning(-fromEnd) : result.RemoveFromEnd(fromEnd);
 
         if (input.TrimSpaces is true)
             result = result.Trim();

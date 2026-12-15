@@ -96,6 +96,20 @@ public class TextTests : TestBase
 
         Assert.IsTrue(result.Length == 0);
     }
+
+    [TestMethod]
+    public void TrimText_NegativeCharsFromEndWithLengthLongerThanInput_ReturnsEmptyString()
+    {
+        // Arrange
+        string text = "Set up custom fields in Business Data";
+        int? charsFromEnd = -40;
+        
+        // Act
+        string result = _textActions.TrimText(new TextDto { Text = text }, new TrimTextInput { CharactersFromEnd = charsFromEnd });
+
+        // Assert
+        Assert.IsTrue(result.Length == 0);
+    }
     
     [TestMethod]
     public void SplitStringToArray_CommaSeparated_ReturnsCorrectArray()
