@@ -102,7 +102,7 @@ public class Arrays(InvocationContext invocationContext) : BaseInvocable(invocat
         }
         catch (Exception ex) when (ex is ArgumentException or NotSupportedException)
         {
-            throw new PluginMisconfigurationException("The provided regular expression or regex flags are invalid.", ex);
+            throw new PluginMisconfigurationException("The provided regular expression or regex flags are invalid.");
         }
 
         return new ArrayFindMatchingTextValueResponse
