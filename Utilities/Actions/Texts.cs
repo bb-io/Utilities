@@ -221,13 +221,13 @@ public class Texts(InvocationContext context, IFileManagementClient fileManageme
                 .Select(m => m.Value)
                 .ToList();
         }
-        catch (ArgumentException ex)
+        catch (ArgumentException)
         {
-            throw new PluginMisconfigurationException("The provided regular expression is invalid.", ex);
+            throw new PluginMisconfigurationException("The provided regular expression is invalid.");
         }
         catch (Exception ex)
         {
-            throw new PluginApplicationException("Error:", ex);
+            throw new PluginApplicationException($"Error: {ex.Message}", ex);
         }
     }
 
