@@ -203,17 +203,16 @@ public class Dates(InvocationContext context) : BaseInvocable(context)
 
             return new DateResponse { Date = DateTime.SpecifyKind(correctedUtc, DateTimeKind.Utc) };
         }
-        catch (FormatException ex)
+        catch (FormatException)
         {
             var formatInfo = !string.IsNullOrEmpty(input.Format)
                 ? $"Expected format: '{input.Format}'. "
                 : "Auto-detection failed. ";
-            throw new PluginApplicationException(
-                $"Invalid date format provided in the input text. {formatInfo}Input: '{input.Text}'.", ex);
+            throw new PluginApplicationException($"Invalid date format provided in the input text. {formatInfo}Input: '{input.Text}'.");
         }
-        catch (TimeZoneNotFoundException ex)
+        catch (TimeZoneNotFoundException)
         {
-            throw new PluginApplicationException($"Timezone '{input.Timezone}' not recognized.", ex);
+            throw new PluginApplicationException($"Timezone '{input.Timezone}' not recognized.");
         }
     }
 
