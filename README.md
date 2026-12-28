@@ -160,6 +160,7 @@ You do not need to create a connection to use Utilities. Instead, you can find U
 - **Get entry by position** returns the element in the specified position within the array. Initial position is 1, positions outside the array bounds (less than 1 or greater than the array length) return an empty string.
 - **Retain specified entries in array** returns the original array without the entries that were not present in the provided control group (entries to keep). The input can only be an array
 - **Array intersection** returns the intersection of two input arrays (returns the elements contained in both arrays).
+- **Combine two arrays** Combines two arrays of the same length into an array of objects, pairing elements by position into First value and Second value properties. Throws an error if the arrays have different lengths.
 - **Extract matches from array using Regex** Extracts all matches from each string in the input array using the provided Regular Expression and returns them as a single array of matches.
 - **Find maximum value** Returns the maximum value in the array.
 - **Find matching text value in array** Returns the entire first array element containing a regex match. Partial matches are accepted: for example, `\d+` matches `abc123` and returns `abc123`. Use `\A(?:pattern)\z` when the entire element must match. Supports optional regex flags and returns empty text when no element matches.
