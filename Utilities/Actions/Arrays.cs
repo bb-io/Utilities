@@ -193,6 +193,40 @@ public class Arrays(InvocationContext invocationContext) : BaseInvocable(invocat
         };
     }
 
+    [Action("Combine two arrays", Description = "Combines two arrays of the same length into an array of paired values by position.")]
+    public CombineTwoArraysResponse CombineTwoArrays([ActionParameter] CombineTwoArraysRequest input)
+    {
+        if (input is null)
+            throw new PluginMisconfigurationException("Input is required.");
+
+        if (input.FirstArray is null)
+            throw new PluginMisconfigurationException("First array is required and cannot be null.");
+
+        if (input.SecondArray is null)
+            throw new PluginMisconfigurationException("Second array is required and cannot be null.");
+
+        var firstArray = input.FirstArray.ToList();
+        var secondArray = input.SecondArray.ToList();
+
+        if (firstArray.Count != secondArray.Count)
+            throw new PluginMisconfigurationException($"First array ({firstArray.Count} items) and second array ({secondArray.Count} items) must have the same length.");
+
+        var combined = new List<CombinedArrayItem>(firstArray.Count);
+        for (var i = 0; i < firstArray.Count; i++)
+        {
+            combined.Add(new CombinedArrayItem
+            {
+                FirstValue = firstArray[i],
+                SecondValue = secondArray[i]
+            });
+        }
+
+        return new CombineTwoArraysResponse
+        {
+            CombinedArray = combined
+        };
+    }
+
     [Action("Remove empty entries", Description = "Returns the array without empty entries (removes null, empty, or whitespace only string entries)")]
     public ArrayResponse ArrayRemoveEmpty([ActionParameter] ArrayRemoveEmptyRequest input)
     {
