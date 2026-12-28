@@ -175,6 +175,32 @@ public class Arrays(InvocationContext invocationContext) : BaseInvocable(invocat
         return input.Array.ToList()[Position - 1];
     }
 
+    [Action("Find element position in array", Description = "Returns the 1-based position of the first matching element in the array, or empty if not found.")]
+    public FindElementPositionInArrayResponse FindElementPositionInArray([ActionParameter] FindElementPositionInArrayRequest input)
+    {
+        if (input is null)
+            throw new PluginMisconfigurationException("Input is required.");
+
+        if (input.Array is null)
+            throw new PluginMisconfigurationException("Array is required and cannot be null.");
+
+        if (input.Element is null)
+            throw new PluginMisconfigurationException("Element is required and cannot be null.");
+
+        var comparison = (input.CaseSensitive ?? true) ? StringComparison.Ordinal : StringComparison.OrdinalIgnoreCase;
+        var position = 1;
+
+        foreach (var item in input.Array)
+        {
+            if (string.Equals(item, input.Element, comparison))
+                return new FindElementPositionInArrayResponse { FirstPosition = position };
+
+            position++;
+        }
+
+        return new FindElementPositionInArrayResponse { FirstPosition = null };
+    }
+
     [Action("Retain specified entries in array", Description = "Returns the array without the entries that were not present in the provided control array")]
     public ArrayResponse ArrayFilter([ActionParameter] ArrayFilterRequest input)
     {

@@ -158,6 +158,7 @@ You do not need to create a connection to use Utilities. Instead, you can find U
 - **Get first entry from array** returns the first element in the array.
 - **Get last entry from array** returns the last element in the array.
 - **Get entry by position** returns the element in the specified position within the array. Initial position is 1, positions outside the array bounds (less than 1 or greater than the array length) return an empty string.
+- **Find element position in array** Returns the 1-based position of the first matching element in the array, or empty if not found. Case sensitive by default.
 - **Retain specified entries in array** returns the original array without the entries that were not present in the provided control group (entries to keep). The input can only be an array
 - **Array intersection** returns the intersection of two input arrays (returns the elements contained in both arrays).
 - **Combine two arrays** Combines two arrays of the same length into an array of objects, pairing elements by position into First value and Second value properties. Throws an error if the arrays have different lengths.
